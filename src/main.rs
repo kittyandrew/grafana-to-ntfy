@@ -118,6 +118,7 @@ fn rocket() -> _ {
         );
     }
 
-    let client = Client::builder().timeout(Duration::from_secs(30)).build().expect("failed to build reqwest client");
+    let client =
+        Client::builder().referer(false).timeout(Duration::from_secs(30)).build().expect("failed to build reqwest client");
     rocket::build().mount("/", routes![handle_alert, health]).manage(client)
 }
